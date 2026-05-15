@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfectly Balanced</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Start Screen -->
+    <section id="screen-start" class="screen active">
+      <div class="start-content">
+        <div class="logo">
+          <div class="logo-icon">📊</div>
+          <h1>Perfectly Balanced</h1>
+          <p class="subtitle">Can you trace a transaction across all three financial statements?</p>
+        </div>
+        <div class="start-buttons">
+          <button id="btn-play" class="btn btn-primary btn-lg">Play</button>
+          <button id="btn-tutorial" class="btn btn-secondary">Tutorial</button>
+        </div>
+        <div id="high-score-display"></div>
+      </div>
+    </section>
+
+    <!-- Difficulty Select -->
+    <section id="screen-difficulty" class="screen">
+      <div class="difficulty-content">
+        <h2>Choose Difficulty</h2>
+        <div id="difficulty-cards" class="difficulty-grid"></div>
+        <button id="btn-back-start" class="btn btn-secondary">Back</button>
+      </div>
+    </section>
+
+    <!-- Gameplay -->
+    <section id="screen-game" class="screen">
+      <header class="game-header">
+        <div class="header-item">
+          <span class="header-label">Score</span>
+          <span class="header-value" id="score-value">0</span>
+        </div>
+        <div class="header-item">
+          <span class="header-label">Round</span>
+          <span class="header-value"><span id="round-current">1</span> / <span id="round-total">10</span></span>
+        </div>
+        <div class="header-item">
+          <span class="header-label">Streak</span>
+          <span class="header-value streak-value">🔥 <span id="streak-value">0</span></span>
+        </div>
+        <div class="header-item header-buttons">
+          <button id="btn-hints" class="btn btn-hint">Show Hints</button>
+          <button id="btn-guide" class="btn btn-hint">Guide</button>
+          <button id="btn-quit" class="btn btn-quit">Quit</button>
+        </div>
+      </header>
+
+      <div id="transaction-card" class="transaction-card">
+        <div class="card-drag-hint">Click line items below to classify</div>
+        <div id="transaction-text" class="transaction-text"></div>
+        <div id="conventions-box" class="conventions-box">
+          <div id="conventions-toggle" class="conventions-toggle">
+            <span class="conventions-arrow">▸</span> Game Conventions
+          </div>
+          <div id="conventions-body" class="conventions-body"></div>
+        </div>
+      </div>
+
+      <div id="explanation-bar" class="explanation-bar">
+        <div id="explanation-bar-text" class="explanation-bar-text"></div>
+      </div>
+
+      <div class="sign-legend">
+        <span class="sign-legend-plus">+</span> increases &nbsp; <span class="sign-legend-minus">&minus;</span> decreases
+      </div>
+
+      <div class="period-grid">
+        <div class="period-column">
+          <div class="period-header">This Year</div>
+          <div id="grid-this" class="statement-grid"></div>
+        </div>
+        <div class="period-column">
+          <div class="period-header">Next Year</div>
+          <div id="grid-next" class="statement-grid"></div>
+        </div>
+      </div>
+
+      <button id="btn-submit" class="btn btn-primary btn-submit">Submit Answer</button>
+
+      <!-- Guide Drawer -->
+      <div id="guide-drawer" class="guide-drawer">
+        <div class="guide-drawer-header">
+          <h3>Guide</h3>
+          <button id="btn-guide-close" class="btn btn-hint btn-sm">Close</button>
+        </div>
+        <div id="guide-drawer-body" class="guide-drawer-body"></div>
+      </div>
+
+      <!-- Result overlay -->
+      <div id="result-overlay" class="result-overlay">
+        <div class="result-card">
+          <div id="result-icon" class="result-icon perfect">✓</div>
+          <div id="result-title" class="result-title">Perfect!</div>
+          <div id="result-details" class="result-details"></div>
+          <div id="result-explanation" class="result-explanation"></div>
+          <div id="result-points" class="result-points">+150 pts</div>
+          <div class="result-buttons">
+            <button id="btn-close-result" class="btn btn-secondary">Close</button>
+            <button id="btn-next" class="btn btn-primary">Next Round</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Screen (unused, kept for state management) -->
+    <section id="screen-result" class="screen"></section>
+
+    <!-- Report -->
+    <section id="screen-report" class="screen">
+      <div class="report-wrapper">
+        <h2>📊 Game Report</h2>
+        <div id="report-content"></div>
+        <div class="report-actions">
+          <button id="btn-play-again" class="btn btn-primary">Play Again</button>
+          <button id="btn-main-menu" class="btn btn-secondary">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tutorial Overlay -->
+    <div id="tutorial-overlay" class="tutorial-overlay">
+      <div class="tutorial-card">
+        <div id="tutorial-title" class="tutorial-title"></div>
+        <div id="tutorial-body" class="tutorial-body"></div>
+        <div class="tutorial-footer">
+          <span id="tutorial-progress" class="tutorial-progress"></span>
+          <div class="tutorial-buttons">
+            <button id="btn-tutorial-skip" class="btn btn-secondary btn-sm">Skip</button>
+            <button id="btn-tutorial-next" class="btn btn-primary btn-sm">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
